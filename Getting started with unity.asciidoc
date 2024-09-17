@@ -1,0 +1,56 @@
+= Unity SDK setup
+
+== Installation
+
+* Download a copy of the https://github.com/p00ls-games-hosting/hello-world[hello world] project
+* Copy the `Assets/P00lsGames` folder to your project
+* Copy the `WebGLTemplates/P00lsGames` folder to your project
+* Drag and drop prefab `P00lsGamesSDK` in your scene from `Assets/P00lsGames/Prefabs` folder
+* Bind the `P00lsGamesSDK` into your script
+* In player settings, choose the `P00lsGames` template in WebGL settings, and set `P00LS_ENV` to the target environment(`local`|`devel`|`prod`)
+* You're all set, you can now use the SDK in your project. Refer to link:Bridge%20api.asciidoc[api documentation], or study the hello world sample, for more information
+
+
+== Configuration
+
+P00LS should provide you with two configuration variables to be used in the web gl template:
+* one for the development environment (`devel`)
+* on for the production environment (`prod`)
+
+It looks like something like this:
+[source, javascript]
+----
+const firebaseConfig = {
+    apiKey: "XXXXXX",
+    authDomain: "something.com",
+    projectId: "projectId",
+    storageBucket: "storageBucket",
+    messagingSenderId: "messageSenderId",
+    appId: "1:XXXXXX:web:XXXXXX",
+    measurementId: "G-XXXXXX",
+    env:'{{{ P00LS_ENV }}}',
+    gameId: 'XXXXXX',
+};
+----
+
+As this variable implies, the WebGLTemplate accepts a custom parameter, `P00LS_ENV`, that should be set in the player settings.
+This parameter is used to determine which configuration to use. Possible values are `devel`,`prod` or `local`.  
+You can learn more about envs link:Envs.asciidoc[here]
+
+P00lsSDk detects by itself if it's running inside the editor, our in browser but not in a TMA, and will adapt its behaviour accordingly.
+Keep in mind however that when not running inside a TMA, P00LSSdk will fall back to a fake mode, where nothing is persisted.
+
+
+
+== Deploy
+Games hosting is based on firebase hosting. It takes care automatically of content compression, so you shouldn't use compression in your build.
+
+If you have the firebase configuration, this means you can deploy to devel and prod.
+
+Copy https://github.com/p00ls-games-hosting/hello-world/blob/main/.firebaserc[.firebaserc], https://github.com/p00ls-games-hosting/hello-world/blob/main/firebase.json[firebase.json] and https://github.com/p00ls-games-hosting/hello-world/blob/main/.github/workflows/ci.yml[.github/workflows/ci.yml] to your repo in the p00ls-games-hosting organization.
+
+Adapt .firebaserc to the name of the site we have provided.
+
+For each push, a Unity build will be triggered and the webGL build will be deployed on devel.
+
+Once validated on devel, you can use this workflow to deploy to prod (Actions -> CI -> Execute workflow -> Target environment = prod).

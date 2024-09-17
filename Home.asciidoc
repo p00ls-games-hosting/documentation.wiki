@@ -1,4 +1,4 @@
-= Home
+== Introduction
 
 
 P00LS Games is a platform for game developers to create, publish and monetize their games on telegram.
@@ -13,3 +13,13 @@ Analytics:: Track your games performance and player behavior.
 Hosting:: Host your game files on our infrastructure.
 In app purchases:: Monetize your games with in app purchases in telegram's Stars.
 Rewarded ads:: Monetize your games with rewarded ads.
+
+== Unity and telegram mini apps
+
+Telegram mini apps are web apps accessible from the telegram app. As such, they are built using standard web technologies.
+If you intend to build your game using Unity, you need to target WebGL, and we provide a bridge to help you integrate.
+
+
+To get started with our unity bridge, follow the steps described link:Getting%20started%20with%20unity.asciidoc[here]
+
+Read the full Unity bridge documentation link:doc/sdk_api.md[here]
