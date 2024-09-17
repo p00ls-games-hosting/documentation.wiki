@@ -1,1 +1,15 @@
-Welcome to the documentation wiki!
+= Home
+
+
+P00LS Games is a platform for game developers to create, publish and monetize their games on telegram.
+
+This documentation is intended to help you get started with our services and tools.
+
+Here is a short overview of the services we provide:
+
+Authentication:: Players are authenticated implicitly with their telegram account. 
+Game state:: save and load users progress across devices.
+Analytics:: Track your games performance and player behavior.
+Hosting:: Host your game files on our infrastructure.
+In app purchases:: Monetize your games with in app purchases in telegram's Stars.
+Rewarded ads:: Monetize your games with rewarded ads.
