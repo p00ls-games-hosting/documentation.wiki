@@ -11,6 +11,13 @@
 * You're all set, you can now use the SDK in your project. Refer to link:Bridge-api[api documentation], or study the hello world sample, for more information
 
 
+=== Extra steps : in app purchase callback 
+
+
+Given how telegram invoices work, you need to implement a global callback that will receive all invoices feedbacks.
+
+Just call `Bridge.OnPurchase` with your action early in the game lifecycle, and you're all set.
+
 == Configuration
 
 P00LS should provide you with two configuration variables to be used in the web gl template:

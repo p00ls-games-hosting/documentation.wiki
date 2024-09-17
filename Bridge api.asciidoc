@@ -51,6 +51,63 @@ objects passed to this method should be serializable.
 Retrieves the user data saved with `SaveUserData`. The callback will be invoked with the saved data, or null if no data was saved so far.
 `T` should be the type of the object saved with `SaveUserData`, and should be serializable.
 
+== In app purchases
+
+Players can buy either items or virtiul currency in your game. 
+
+[source,csharp]
+----
+    public abstract class PurchaseParams
+    {
+        public int price;
+        public int quantity;
+    }
+
+    [Serializable]
+    public class PurchaseItemParams : PurchaseParams
+    {
+        public string itemId;
+        public string title;
+        public string description;
+    }
+
+    [Serializable]
+    public class PurchaseCurrencyParams: PurchaseParams
+    {
+        public string symbol;
+        public string name;
+    }
+----
+
+It is your responsibility to define item ids. Title, description and currency name are for display purposes only, and can be changed at any time.
+
+=== `Bridge.OnPurchase(Action<PurchaseResult> callback)`
+
+Register your global callback to be notified of invoices status. 
+
+[CAUTION]
+====
+It needs to be global due to some issues with some telegram apps.
+For instance, not all telegram apps relay properly the `cancelled` event, so you cannot expect to be notified in every case.
+====
+
+[source,csharp]
+----
+public class PurchaseResult
+    {
+        public string paymentId;
+        public PurchaseParams purchaseParams;
+        public string status;
+    }
+----
+
+`status` can be one of `paid`, `cancelled`, `failed`, `pending`.
+
+
+=== `Bridge.InitPurchase(PurchaseItemParams purchaseParams)`
+
+Initiates a purchase of an item or virtual currency. The user will be prompted to confirm the purchase, and the callback registered with `OnPurchase` will be invoked with the result.
+
 == Analytics
 
 event names, can be anything, but should preferably adhere to https://support.google.com/analytics/answer/9267735[those guidelines]
