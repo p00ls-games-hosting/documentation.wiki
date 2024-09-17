@@ -1,0 +1,23 @@
+P00LS provides two deployment environments, plus one for local development.
+
+Devel and Prod both come with their dedicated telegram bot, and firebase project.
+
+== Development (`devel`)
+
+The development environment is used for testing and debugging purposes. It is connected to the development firebase project, and it is not meant to be used by end-users.
+
+* https://t.me/semag_sl00p_devel_bot[telegram bot]
+* http api : https://games-bot.devel.p00ls.io
+
+
+== Production (`prod`)
+
+* https://t.me/p00ls_games_bot[telegram bot]
+* http api : https://games-bot.prod.p00ls.io
+
+== Local (`local`)
+
+Still a work in progress, but the idea is to provide a local environment for development purposes that would mimic as much as possible 
+production condition.
+
+You'll need a telegram test account, test bot, and nodejs installed, to use it. 

@@ -1,0 +1,106 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+
+The SDK API is defined into on interface : `Assets/P00LSGames/Runtime/Bridge.cs`, but here is a more detailed
+explanation.
+Most methods are asynchronous, and accepts callbacks
+
+== Authentication
+
+The SDKs authenticates automatically the player through the telegram implicit auth, so you have nothing to do on your
+end.
+On top of that, the sdk provides some useful methods:
+
+=== `Bridge.GetUserProfile()`
+
+This method returns the user profile, as a `UserProfile` object.
+
+[source,csharp]
+----
+public class UserProfile
+{
+    public string userId;
+    public string firstName;
+    public string username;
+    public bool isPremium;
+    public string game;
+}
+----
+On telegram, only the `firstName` is mandatory information, so everything but `userId`, `firstName` and `game` can be null.   
+`game` is the internal identifier of your game. 
+
+=== `Bridge.GetIdToken(Action<string> callback)`
+
+Should you need to make direct REST api calls to P00LS games API, this method will invoke the callback with a jwt token to use to authenticate your requests on behalf of the user
+
+== Game state
+
+=== `Bridge.SaveUserData(object data)`
+
+Saves an arbitrary object to the user's data. This data is persisted across sessions, and is available on any device the user logs in.
+objects passed to this method should be serializable. 
+
+=== `Bridge.GetUserData<T>(Action<T> callback)`
+
+Retrieves the user data saved with `SaveUserData`. The callback will be invoked with the saved data, or null if no data was saved so far.
+`T` should be the type of the object saved with `SaveUserData`, and should be serializable.
+
+== Analytics
+
+event names, can be anything, but should preferably adhere to https://support.google.com/analytics/answer/9267735[those guidelines]
+
+[NOTE]
+====
+P00LSGames sdk fires automatically some events, so you only need to care about in game events :
+
+* `login`
+* `page_view`
+* `begin_checkout`
+* `purchase`
+====
+
+
+=== `Bridge.LogEvent(string eventName, object data)`
+
+Logs an event to the analytics system. `data` should be serializable.
+
+
+=== `Bridge.LogEvent(string name)`
+
+Logs an event to the analytics system without any data.
+
+== Utils
+
+=== Haptic feedback
+
+The SDK provides three categories of haptic feedbacks : 
+
+* selection
++
+User selected something inside the game
+* notification
++
+User received a notification
+* impact
++
+A collision occured
+
+Notification and impact feedbacks can vary in intensity. 
+
+
+Each notification type has its own method:
+[source, csharp]
+----
+public void ImpactHapticFeedback(ImpactFeedBackForce force);
+        
+public void NotificationHapticFeedback(NotificationFeedBackForce force);
+        
+public void SelectHapticFeedback();
+
+----
