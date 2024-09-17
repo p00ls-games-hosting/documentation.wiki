@@ -81,7 +81,7 @@ Players can buy either items or virtiul currency in your game.
 
 It is your responsibility to define item ids. Title, description and currency name are for display purposes only, and can be changed at any time.
 
-=== `Bridge.OnPurchase(Action<PurchaseResult> callback)`
+=== `event Action<PurchaseResult> OnPurchase`
 
 Register your global callback to be notified of invoices status. 
 

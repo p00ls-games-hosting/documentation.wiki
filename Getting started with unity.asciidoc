@@ -16,7 +16,7 @@
 
 Given how telegram invoices work, you need to implement a global callback that will receive all invoices feedbacks.
 
-Just call `Bridge.OnPurchase` with your action early in the game lifecycle, and you're all set.
+Just add your callback to `Bridge.OnPurchase` with your action early in the game lifecycle, and you're all set.
 
 == Configuration
 
