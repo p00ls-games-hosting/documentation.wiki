@@ -8,7 +8,7 @@
 * Drag and drop prefab `P00lsGamesSDK` in your scene from `Assets/P00lsGames/Prefabs` folder
 * Bind the `P00lsGamesSDK` into your script
 * In player settings, choose the `P00lsGames` template in WebGL settings, and set `P00LS_ENV` to the target environment(`local`|`devel`|`prod`)
-* You're all set, you can now use the SDK in your project. Refer to link:Bridge%20api.asciidoc[api documentation], or study the hello world sample, for more information
+* You're all set, you can now use the SDK in your project. Refer to link:Bridge-api[api documentation], or study the hello world sample, for more information
 
 
 == Configuration
@@ -35,7 +35,7 @@ const firebaseConfig = {
 
 As this variable implies, the WebGLTemplate accepts a custom parameter, `P00LS_ENV`, that should be set in the player settings.
 This parameter is used to determine which configuration to use. Possible values are `devel`,`prod` or `local`.  
-You can learn more about envs link:Envs.asciidoc[here]
+You can learn more about envs link:Envs[here]
 
 P00lsSDk detects by itself if it's running inside the editor, our in browser but not in a TMA, and will adapt its behaviour accordingly.
 Keep in mind however that when not running inside a TMA, P00LSSdk will fall back to a fake mode, where nothing is persisted.

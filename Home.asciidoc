@@ -20,6 +20,6 @@ Telegram mini apps are web apps accessible from the telegram app. As such, they 
 If you intend to build your game using Unity, you need to target WebGL, and we provide a bridge to help you integrate.
 
 
-To get started with our unity bridge, follow the steps described link:Getting%20started%20with%20unity.asciidoc[here]
+To get started with our unity bridge, follow the steps described link:Getting-started-with-unity[here]
 
 Read the full Unity bridge documentation link:doc/sdk_api.md[here]
