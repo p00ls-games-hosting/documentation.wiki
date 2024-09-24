@@ -53,7 +53,7 @@ Retrieves the user data saved with `SaveUserData`. The callback will be invoked 
 
 == In app purchases
 
-Players can buy either items or virtiul currency in your game. 
+Players can buy either items or virtual currency in your game. 
 
 [source,csharp]
 ----
@@ -107,6 +107,28 @@ public class PurchaseResult
 === `Bridge.InitPurchase(PurchaseItemParams purchaseParams)`
 
 Initiates a purchase of an item or virtual currency. The user will be prompted to confirm the purchase, and the callback registered with `OnPurchase` will be invoked with the result.
+
+== Rewarded ads
+
+[INFO]
+====
+Rewarded ads support must be first requested to P00LSGames team, otherwise the following methods will not work.
+====
+
+=== Setup
+
+p00ls games team should provide you with an additionnal parameter to add to the sdk initialization : 
+[source, javascript]
+----
+const sdkConfig = {
+    ...
+    blockId: 'your_block_id'
+}
+----
+
+=== `Bridge.ShowAd(Action<bool> callback)`
+
+Shows a rewarded ad to the user. The callback will be invoked with `true` if the user watched the ad until the end, `false` otherwise.
 
 == Analytics
 
