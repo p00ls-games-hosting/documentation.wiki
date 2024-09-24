@@ -20,7 +20,7 @@ Just add your callback to `Bridge.OnPurchase` with your action early in the game
 
 == Configuration
 
-P00LS should provide you with two configuration variables to be used in the web gl template:
+P00LS should update the template with two configuration variables to be used in the web gl template:
 * one for the development environment (`devel`)
 * on for the production environment (`prod`)
 
