@@ -7,7 +7,7 @@
 ** Open Unity package manager
 ** Click on the `+` button
 ** Choose `Add package from git URL`
-** Enter `https://github.com/p00ls-games-hosting/unity-bridge.git?path=io.p00ls.games``
+** Enter `https://github.com/p00ls-games-hosting/unity-bridge.git?path=io.p00ls.games`
 * Import the p00ls WebGl template
 ** Click on `Services` -> `P00LS` -> `Import WebGL template`
 ** Click on `Services` -> `P00LS` -> `Reset Template variables`
