@@ -22,4 +22,4 @@ If you intend to build your game using Unity, you need to target WebGL, and we p
 
 To get started with our unity bridge, follow the steps described link:Getting-started-with-unity[here]
 
-Read the full Unity bridge documentation link:../Bridge-api[here]
+Read the full Unity bridge documentation link:Bridge-api[here]
