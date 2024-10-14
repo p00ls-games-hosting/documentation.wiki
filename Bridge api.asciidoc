@@ -30,10 +30,12 @@ public class UserProfile
     public string username;
     public bool isPremium;
     public string game;
+    public string? referrer;
 }
 ----
 On telegram, only the `firstName` is mandatory information, so everything but `userId`, `firstName` and `game` can be null.   
 `game` is the internal identifier of your game. 
+`referrer` is only present if the user was referred by another user. Check <<referral>> section to know more.
 
 === `Bridge.GetIdToken(Action<string> callback)`
 
@@ -50,6 +52,60 @@ objects passed to this method should be serializable.
 
 Retrieves the user data saved with `SaveUserData`. The callback will be invoked with the saved data, or null if no data was saved so far.
 `T` should be the type of the object saved with `SaveUserData`, and should be serializable.
+
+[#referral]
+== Referral
+
+Players can invite other players to the game, and get rewarded for it.
+p00ls games sdk provides the referral link generation, as long as referrer / referee tracking, but it's on the game developer to define the rewards.
+Typically, game developpers should check if a player is a new player, and if he was referred by another player, and reward both players accordingly.
+
+`UserProfile` object has a `referrer` field, that is only present if the user was referred by another user, which is the most basic way to check if a player was referred.
+
+=== `Bridge.GetReferralLink(Action<string> callback)`
+
+Generates a referral link for the current user and game. The callback will be invoked with the generated link. 
+The link is always the same after the initial call.
+
+=== `Bridge.GetReferrer(Action<Referrer> callback)`
+
+[source,csharp]
+----
+public class Referrer
+{
+    public string firstName;
+}
+----
+
+Get referrer minimal information if present, null otherwise.
+
+=== `Bridge.GetReferees(GetRefereesRequest request, Action<GetRefereesResult> callback)`
+
+[source,csharp]
+----
+public class GetRefereesRequest
+{
+    public string next;
+    public int pageSize;
+}
+
+public class GetRefereesResult
+{
+    public string next;
+    publit int total;
+    public List<Referee> referees;
+}
+
+public class Referee 
+{
+    public string firstName;
+    public DateTime createdAt;
+}
+----
+
+List all referees of the current user. `next` is a pagination token, that can be passed to the next call to get the next page of results. 
+`next` will be null when there are no more results.
+`pageSize` can be specified during first call, and defaults to 10, max to 25.
 
 == In app purchases
 
