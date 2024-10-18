@@ -11,7 +11,7 @@
 * Import the p00ls WebGl template
 ** Click on `Services` -> `P00LS` -> `Import WebGL template`
 ** Click on `Services` -> `P00LS` -> `Reset Template variables`
-* Drag and drop prefab `P00lsGamesSDK` in your scene from `Packages/P00LS Games SDK/Assets/Prefabs` folder
+* Drag and drop prefab `P00lsGamesSDK` in your scene from `Packages/P00LS Games SDK/Prefabs` folder
 * Bind the `P00lsGamesSDK` into your script (or use any other means you prefer to access the SDK instance)
 
 
