@@ -18,12 +18,12 @@
 [WARNING]
 ====
 When it comes to WebGL custom variables, Unity has a known issue where it refuses to save them, so the `Reset Template variables` step might not work as expected.
-In this case, it seems that opening Player settings, selecting a different template, and then selecting the `P00LS` template again, will make the variables work.
+In this case, it seems that opening Player settings (Edit -> Project settings -> Player), selecting a different template, and then selecting the `P00LS` template again, will make the variables work.
 
 Don't forget to `Reset Template variables` again after that.
 ====
 
-* In player settings, choose the `P00lsGames` template in WebGL settings, and set `P00LS_ENV` to the target environment(`local`|`devel`|`prod`)
+* In player settings, choose the `P00lsGames` template in WebGL settings (Web panel, Resolution and presentation), and set `P00LS_ENV` to the target environment(`local`|`devel`|`prod`)
 * You're all set, you can now use the SDK in your project. Refer to link:Bridge-api[api documentation], or study the hello world sample, for more information
 
 
