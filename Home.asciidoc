@@ -12,7 +12,7 @@ Game state:: save and load users progress across devices.
 Analytics:: Track your games performance and player behavior.
 Hosting:: Host your game files on our infrastructure.
 In app purchases:: Monetize your games with in app purchases in telegram's Stars.
-Rewarded ads:: Monetize your games with rewarded ads.
+Ads:: Monetize your games with ads.
 Referral:: Reward players for inviting other players to your game.
 
 == Unity and telegram mini apps

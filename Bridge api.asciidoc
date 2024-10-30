@@ -179,11 +179,11 @@ public class PurchaseResult
 Initiates a purchase of an item or virtual currency.
 The user will be prompted to confirm the purchase, and the callback registered with `OnPurchase` will be invoked with the result.
 
-== Rewarded ads
+== Ads
 
 [INFO]
 ====
-Rewarded ads support must be first requested to P00LSGames team, otherwise the following methods will not work.
+Ads support must be first requested to P00LSGames team, otherwise the following methods will not work.
 ====
 
 === Setup
@@ -194,14 +194,29 @@ p00ls games team should provide you with an additionnal parameter to add to the 
 ----
 const sdkConfig = {
     ...
-    blockId: 'your_block_id'
+    adNetwork: {
+        ...
+    }
 }
 ----
 
-=== `Bridge.ShowAd(Action<bool> callback)`
+=== `Bridge.ShowAd(AdType type, Action<bool> callback)`
 
-Shows a rewarded ad to the user.
+Shows an ad to the user.
 The callback will be invoked with `true` if the user watched the ad until the end, `false` otherwise.
+
+AdType can be one of `Rewarded` or `Interstitial`.
+
+Obviously, Rewarded ad should be used to reward the player with in game currency or items, while Interstitial ad should be used to display ads without any reward.
+
+[source,csharp]
+----
+public enum AdType
+{
+    Interstitial,
+    Rewarded,
+}
+----
 
 == Analytics
 
